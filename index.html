@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لأجمل غمازة في الدنيا 🌸</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <!-- مكتبة القلوب والورد -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            --soft-pink: #ffdae9;
+            --main-pink: #ff85a2;
+            --soft-purple: #f3e5f5;
+            --accent-purple: #9c27b0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--soft-pink);
+            overflow: hidden; /* لمنع السكرول */
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+
+        /* الخلفية المتحركة */
+        #bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .floating-emoji {
+            position: absolute;
+            font-size: 24px;
+            animation: fall linear forwards;
+            z-index: 0;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* الصفحات */
+        .page {
+            display: none;
+            width: 90%;
+            max-width: 450px;
+            padding: 40px 20px;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(255, 133, 162, 0.25);
+            border: 2px solid white;
+            z-index: 10;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1, h2, p {
+            color: var(--accent-purple);
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .glow-text {
+            animation: glow 1.5s ease-in-out infinite alternate;
+            font-weight: bold;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 5px #fff, 0 0 10px #ff85a2; }
+            to { text-shadow: 0 0 15px #fff, 0 0 25px #ff85a2; }
+        }
+
+        /* الأزرار */
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 25px;
+            min-height: 60px;
+        }
+
+        button {
+            padding: 12px 35px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            font-weight: bold;
+        }
+
+        .btn-yes { background: var(--main-pink); color: white; }
+        .btn-no { background: #f0f0f0; color: #888; position: relative; z-index: 100; }
+
+        button:active { transform: scale(0.9); }
+
+        /* المرآة */
+        .mirror-container {
+            width: 140px;
+            height: 180px;
+            background: linear-gradient(135deg, #e0f7fa, #b2ebf2);
+            border: 6px solid #fff;
+            border-radius: 70px 70px 20px 20px;
+            margin: 0 auto 20px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 4rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        .mirror-shine {
+            position: absolute;
+            top: 0; left: -100%;
+            width: 50%; height: 100%;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.6), transparent);
+            transform: skewX(-25deg);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { left: -100%; }
+            100% { left: 200%; }
+        }
+
+        .ferris-wheel {
+            font-size: 4rem;
+            animation: rotate 8s linear infinite;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        @keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+    </style>
+</head>
+<body>
+
+    <div id="bg"></div>
+
+    <!-- الصفحة 1 -->
+    <div class="page active" id="page1">
+        <h2 id="typewriter" class="glow-text"></h2>
+        <div id="question" style="visibility:hidden">
+            <h1 style="font-size: 1.4rem;">هل انتي مستعدة لرحلة السعادة؟ 💖</h1>
+            <div class="btn-container">
+                <button class="btn-yes" onclick="nextPage(2, true)">💗 نعم</button>
+                <button class="btn-no" id="noBtn" onmouseover="moveNo()" onclick="moveNo()">🙈 لا</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- الصفحة 2 -->
+    <div class="page" id="page2">
+        <h1 class="glow-text">أحسنتِ الاختيار 💖</h1>
+        <div style="font-size: 4rem; margin: 10px;">😘</div>
+        <h2>يا جميلة الجميلين و أميرة الأميرات 👑</h2>
+        <button class="btn-yes" onclick="nextPage(3)">✨ التالي</button>
+    </div>
+
+    <!-- الصفحة 3 -->
+    <div class="page" id="page3">
+        <div class="mirror-container"><div class="mirror-shine"></div>🪞</div>
+        <p>اذا مو مصدقة انك جميلة الجميلين هي جبتلك مراية 🤭<br>شايفة كيف حلوة يا جمالك لمدوخانا فيه 💕</p>
+        <button class="btn-yes" onclick="nextPage(4)">✨ التالي</button>
+    </div>
+
+    <!-- الصفحة 4 -->
+    <div class="page" id="page4">
+        <div style="font-size: 4rem;">☁️🌸</div>
+        <h2>ليش مزعلة حالك و تضايقي.. <br>والله كلشي حيمر و تقولي يااه الحمد الله على العوض 💖</h2>
+        <button class="btn-yes" onclick="nextPage(5)">✨ التالي</button>
+    </div>
+
+    <!-- الصفحة 5 -->
+    <div class="page" id="page5">
+        <div style="font-size: 4rem;">✨⭐</div>
+        <h2>صحيح مرحلة صعبة.. <br>بس انتي قوية و حتعديها.. <br>خليكي واثقة بربنا 🤍</h2>
+        <button class="btn-yes" onclick="nextPage(6)">✨ التالي</button>
+    </div>
+
+    <!-- الصفحة 6 -->
+    <div class="page" id="page6">
+        <div class="ferris-wheel">🎡</div>
+        <h2>و بما انك مضايقة حطلعك عالملاهي 🎠</h2>
+        <p class="glow-text">و حجيبلك غزل بنات و شوكولا 🍭🍫</p>
+        <button class="btn-yes" onclick="nextPage(7)">✨ التالي</button>
+    </div>
+
+    <!-- الصفحة 7 -->
+    <div class="page" id="page7">
+        <div style="font-size: 3rem; margin-bottom: 15px;">🧁🍭🍩</div>
+        <h2>انتي بس روقي و كلي.. <br>و خليكي مبسوطة.. <br>عشان الدنيا تنبسط معك 🤍✨</h2>
+        <button class="btn-yes" onclick="nextPage(8, true)">✨ التالي</button>
+    </div>
+
+    <!-- الصفحة الأخيرة -->
+    <div class="page" id="page8">
+        <h2>لا تزعلي حالك مهما يصير.. <br>نحن كلنا معك و جنبك.. <br>سندك دايما ❤️🥰</h2>
+        <h1 class="glow-text" style="font-size: 1.8rem;">ابتسامتك أحلى من الدنيا كلها 🌸</h1>
+    </div>
+
+    <audio id="clickSound" src="https://www.soundjay.com/buttons/sounds/button-37a.mp3"></audio>
+
+    <script>
+        // 1. تصحيح تأثير الخلفية ليعمل بسلاسة
+        function createBackground() {
+            const bg = document.getElementById('bg');
+            const emojis = ['🌸', '💖', '✨', '🌷', '🤍', '🎈'];
+            setInterval(() => {
+                const el = document.createElement('div');
+                el.className = 'floating-emoji';
+                el.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+                el.style.left = Math.random() * 95 + 'vw';
+                const duration = Math.random() * 3 + 4;
+                el.style.animationDuration = duration + 's';
+                bg.appendChild(el);
+                setTimeout(() => el.remove(), duration * 1000);
+            }, 400);
+        }
+
+        // 2. تصحيح تأثير الكتابة
+        const text = "بما أنو الحلوة زعلانة قررت أني راضيها و بفرحها عشان ما يلبقلها غير الضحك هي و غمازتها الحلوة ☺️";
+        let i = 0;
+        function typeWriter() {
+            if (i < text.length) {
+                document.getElementById("typewriter").innerHTML += text.charAt(i);
+                i++;
+                setTimeout(typeWriter, 70);
+            } else {
+                document.getElementById("question").style.visibility = "visible";
+            }
+        }
+
+        // 3. تصحيح حركة زر "لا" (أهم جزء)
+        function moveNo() {
+            const btn = document.getElementById('noBtn');
+            // حساب حدود آمنة لكي لا يخرج الزر عن الشاشة
+            const padding = 50;
+            const maxX = window.innerWidth - btn.offsetWidth - padding;
+            const maxY = window.innerHeight - btn.offsetHeight - padding;
+            
+            const randomX = Math.max(padding, Math.floor(Math.random() * maxX));
+            const randomY = Math.max(padding, Math.floor(Math.random() * maxY));
+            
+            btn.style.position = 'fixed';
+            btn.style.left = randomX + 'px';
+            btn.style.top = randomY + 'px';
+            playSound();
+        }
+
+        // 4. الانتقال السلس
+        function nextPage(num, celebrate = false) {
+            playSound();
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('page' + num).classList.add('active');
+            
+            if (celebrate) {
+                confetti({
+                    particleCount: 150,
+                    spread: 70,
+                    origin: { y: 0.6 },
+                    colors: ['#ff85a2', '#9c27b0', '#ffffff']
+                });
+            }
+        }
+
+        function playSound() {
+            const audio = document.getElementById('clickSound');
+            if(audio) {
+                audio.currentTime = 0;
+                audio.play().catch(() => {});
+            }
+        }
+
+        window.onload = () => {
+            createBackground();
+            typeWriter();
+        };
+    </script>
+</body>
+  </html>
